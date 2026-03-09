@@ -4,6 +4,14 @@ sidebarTitle: "Google Gemini"
 description: "Route Google Gemini API calls through CostHawk to track costs"
 ---
 
+<Warning>
+  A wrapped key only works against the CostHawk proxy. Do not send `ch_sk_...` directly to Google's native endpoint.
+</Warning>
+
+<Info>
+  If you are not sure whether you have a wrapped key or a CostHawk access token, read <a href="/integrations/wrapped-keys">Wrapped Keys</a> first.
+</Info>
+
 ## Quick Setup
 
 <Steps>

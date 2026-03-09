@@ -26,8 +26,12 @@ Use an Anthropic Admin key (`sk-ant-admin-...`) for organization-level reporting
 Use wrapped keys when you need runtime enforcement (hard limits, attribution, policy controls).
 
 <Warning>
-  For proxy traffic, use a standard Anthropic inference key (`sk-ant-...`). Admin keys are for reporting/admin APIs and are not inference credentials.
+  A wrapped key only works against the CostHawk proxy. Do not send `ch_sk_...` directly to `api.anthropic.com`.
 </Warning>
+
+<Info>
+  If you are not sure whether you have a wrapped key or a CostHawk access token, read <a href="/integrations/wrapped-keys">Wrapped Keys</a> first.
+</Info>
 
 ### Proxy URL
 

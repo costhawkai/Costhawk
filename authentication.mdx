@@ -3,6 +3,22 @@ title: Authentication
 description: "How to authenticate with the CostHawk API and MCP server"
 ---
 
+## Before You Start
+
+<Warning>
+  CostHawk has two different credential types, and both can look like `ch_sk_...`.
+  They are not interchangeable.
+</Warning>
+
+| If you are doing this | Use this credential | Where it goes |
+|---|---|---|
+| MCP, OTel ingest, or CostHawk API auth | CostHawk access token | `COSTHAWK_API_KEY` or `Authorization: Bearer ...` to CostHawk routes |
+| OpenAI / Anthropic / Google model requests through CostHawk | Wrapped key | Provider SDK `api_key` or `Authorization` header, plus CostHawk proxy base URL |
+
+<Info>
+  If you are trying to send a wrapped key directly to Anthropic, OpenAI, or Google, stop and switch to the CostHawk proxy first. See <a href="/integrations/wrapped-keys">Wrapped Keys</a>.
+</Info>
+
 ## Access Tokens
 
 CostHawk uses access tokens to authenticate requests to the API and MCP server. Tokens are scoped to your account and can be created and revoked from your dashboard.
@@ -18,13 +34,13 @@ That flow creates a token and configures MCP automatically.
 ### Creating a Token
 
 1. Go to your [CostHawk dashboard](https://costhawk.ai/dashboard)
-2. Navigate to **Settings → Developer**
+2. Start at **Access Setup** or go directly to **Settings → Access Tokens**
 3. Click **Create Token**
 4. Give your token a descriptive name (e.g., "Claude Code - Work Laptop")
 5. Copy the token immediately - you won't be able to see it again
 
 <Info>
-  Tokens are prefixed with `ch_sk_` to help you identify them in your code and configs.
+  Access tokens may be prefixed with `ch_sk_`, but so are wrapped keys. The prefix alone does not tell you which endpoint to use.
 </Info>
 
 ### Token Security
@@ -43,7 +59,7 @@ Best practices:
 
 If a token is compromised or no longer needed:
 
-1. Go to **Settings → Developer** in your dashboard
+1. Go to **Access Setup** or **Settings → Access Tokens** in your dashboard
 2. Find the token in the list
 3. Click the trash icon to revoke it
 
@@ -62,7 +78,7 @@ Set the `COSTHAWK_API_KEY` environment variable in your MCP configuration:
       "command": "npx",
       "args": ["--yes", "costhawk@latest"],
       "env": {
-        "COSTHAWK_API_KEY": "ch_sk_your_token_here"
+        "COSTHAWK_API_KEY": "YOUR_COSTHAWK_ACCESS_TOKEN"
       }
     }
   }
@@ -75,7 +91,7 @@ Include the token in the `Authorization` header:
 
 ```bash
 curl -X GET "https://costhawk.ai/api/usage/summary" \
-  -H "Authorization: Bearer ch_sk_your_token_here"
+  -H "Authorization: Bearer YOUR_COSTHAWK_ACCESS_TOKEN"
 ```
 
 ## Error Responses
@@ -87,5 +103,14 @@ curl -X GET "https://costhawk.ai/api/usage/summary" \
 | `429` | Rate limit exceeded |
 
 <Tip>
-  If you see authentication errors, verify your token is active in the dashboard under **Settings → Developer**.
+  If you see authentication errors, verify your token is active in the dashboard under **Settings → Access Tokens**.
 </Tip>
+
+## Wrapped Keys Are Different
+
+Wrapped keys are not covered by the auth flow above.
+
+- Access tokens authenticate you to CostHawk
+- Wrapped keys authenticate provider traffic to the CostHawk proxy
+
+If you need OpenAI, Anthropic, or Google proxy setup, go to <a href="/integrations/wrapped-keys">Wrapped Keys</a>.

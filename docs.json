@@ -39,6 +39,7 @@
             "group": "Integration Paths",
             "pages": [
               "integrations/overview",
+              "integrations/wrapped-keys",
               "integrations/admin-api",
               "integrations/otel",
               "integrations/openai",

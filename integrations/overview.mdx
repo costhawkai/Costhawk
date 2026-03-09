@@ -6,6 +6,11 @@ description: "Choose the right CostHawk integration path: Admin API, OTel, Proxy
 
 CostHawk supports progressive integration depth. Start simple, then add deeper controls only when needed.
 
+<Warning>
+  Wrapped keys are only for the CostHawk proxy. They are not direct Anthropic, OpenAI, or Google credentials.
+  If you use a wrapped key, you must also swap your SDK base URL to `https://costhawk.ai/api/proxy/{provider}`.
+</Warning>
+
 ## Three Integration Tiers
 
 | Tier | Setup Time | Best For | What You Get |
@@ -31,7 +36,7 @@ CostHawk supports progressive integration depth. Start simple, then add deeper c
     Start with <a href="/integrations/admin-api">Admin API Sync</a>.
   </Accordion>
   <Accordion title="I need per-request blocking or spending hard stops">
-    Use proxy + wrapped keys. Start with <a href="/integrations/openai">OpenAI</a>, <a href="/integrations/anthropic">Anthropic</a>, or <a href="/integrations/google">Google</a>.
+    Use proxy + wrapped keys. Start with <a href="/integrations/wrapped-keys">Wrapped Keys</a>, then choose <a href="/integrations/openai">OpenAI</a>, <a href="/integrations/anthropic">Anthropic</a>, or <a href="/integrations/google">Google</a>.
   </Accordion>
   <Accordion title="I need Google Gemini real-time tracking">
     Use <a href="/integrations/google">Google Gemini proxy</a>. Google does not expose equivalent real-time usage APIs.
@@ -78,6 +83,9 @@ CostHawk supports progressive integration depth. Start simple, then add deeper c
   </Card>
   <Card title="OTel Setup" icon="chart-line" href="/integrations/otel">
     Real-time telemetry ingestion
+  </Card>
+  <Card title="Wrapped Keys Guide" icon="shuffle" href="/integrations/wrapped-keys">
+    Learn which key to use and which base URL to change
   </Card>
   <Card title="OpenAI Proxy" icon="bolt" href="/integrations/openai">
     Wrapped key + proxy routing

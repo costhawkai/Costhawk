@@ -25,8 +25,12 @@ Use an OpenAI organization admin key for low-friction reporting.
 Use proxy routing when you need strict runtime controls and enforcement.
 
 <Warning>
-  Wrapped-key proxy traffic requires inference-capable provider keys. Read-only keys cannot execute model requests.
+  A wrapped key only works against the CostHawk proxy. Do not send `ch_sk_...` directly to `api.openai.com`.
 </Warning>
+
+<Info>
+  If you are not sure whether you have a wrapped key or a CostHawk access token, read <a href="/integrations/wrapped-keys">Wrapped Keys</a> first.
+</Info>
 
 ### Proxy URL
 

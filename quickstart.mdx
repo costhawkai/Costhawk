@@ -7,6 +7,12 @@ description: "Get up and running with CostHawk in 5 minutes"
 
 CostHawk supports three integration paths. Start with the one that matches your use case.
 
+<Warning>
+  CostHawk has two different credentials that can both look like `ch_sk_...`.
+  Use access tokens for MCP / OTel / CostHawk API auth.
+  Use wrapped keys only with `https://costhawk.ai/api/proxy/{provider}`.
+</Warning>
+
 <CardGroup cols={3}>
   <Card title="Admin API Sync" icon="key" href="/integrations/admin-api">
     **Recommended start** for teams. Paste provider admin keys and get org-level usage/cost visibility with no app code changes.
@@ -14,14 +20,18 @@ CostHawk supports three integration paths. Start with the one that matches your 
   <Card title="MCP Server" icon="robot" href="#mcp-server-setup">
     For **Claude Code / Claude Desktop / Codex workflows**. Keep MCP enabled for assistant-native queries and local usage operations.
   </Card>
-  <Card title="Proxy + Wrapped Keys" icon="shuffle" href="/integrations/overview">
-    Advanced runtime controls: per-request attribution, hard-stop limits, and policy enforcement. Fully supported for Google and other proxy-supported providers.
+  <Card title="Proxy + Wrapped Keys" icon="shuffle" href="/integrations/wrapped-keys">
+    Advanced runtime controls: swap your SDK base URL to the CostHawk proxy and use a wrapped key there.
   </Card>
 </CardGroup>
 
 <Info>
   MCP is fully supported and can run alongside Admin API or Proxy integrations.
 </Info>
+
+<Card title="Not Sure Which Key Goes Where?" icon="key" href="/integrations/wrapped-keys">
+  Use the Wrapped Keys guide if you are routing provider SDK traffic. Use Authentication if you are configuring MCP or CostHawk API access.
+</Card>
 
 ---
 
