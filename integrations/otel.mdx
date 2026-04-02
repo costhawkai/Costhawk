@@ -59,11 +59,21 @@ export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 - `415 Unsupported Media Type`: exporter not sending OTLP protobuf/json
 - No events in dashboard: verify endpoint is `https://ingest.costhawk.ai` (no extra `/v1`)
 
+## Related Concepts
+
+If you are wiring telemetry and trying to decide what data to keep, read <a href="/glossary/opentelemetry">OpenTelemetry</a> for the protocol model and <a href="/glossary/logging">Logging</a> for the request metadata you should preserve alongside traces.
+
 <CardGroup cols={2}>
   <Card title="Admin API Sync" icon="key" href="/integrations/admin-api">
     Low-friction org-level cost visibility
   </Card>
   <Card title="MCP Operations" icon="terminal" href="/mcp-server/operations">
     Verify local MCP + auto-sync health
+  </Card>
+  <Card title="OpenTelemetry Glossary" icon="chart-line" href="/glossary/opentelemetry">
+    Terminology and cost context for OTLP-based telemetry
+  </Card>
+  <Card title="Logging Glossary" icon="file-lines" href="/glossary/logging">
+    What to record so telemetry stays useful for cost analysis
   </Card>
 </CardGroup>
