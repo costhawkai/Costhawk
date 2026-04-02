@@ -103,3 +103,19 @@ client = Anthropic(
 - If you want fast org-level visibility with no app code changes, start with <a href="/integrations/admin-api">Admin API Sync</a>.
 - If you want Claude Code / Codex analytics and assistant-native tools, use <a href="/mcp-server/overview">MCP</a>.
 - If you need CostHawk API auth, see <a href="/authentication">Authentication</a>.
+
+## Related Concepts
+
+Wrapped keys make more sense when you understand the architecture around them:
+
+<CardGroup cols={3}>
+  <Card title="LLM Gateway" icon="shuffle" href="/glossary/llm-gateway">
+    Why centralized routing layers exist and what controls they add.
+  </Card>
+  <Card title="Serverless Inference" icon="rocket" href="/glossary/serverless-inference">
+    The default runtime model you are buying when requests flow through provider APIs.
+  </Card>
+  <Card title="Max Tokens" icon="wrench" href="/glossary/max-tokens">
+    The request-level output cap most teams enforce once traffic is routed through a proxy.
+  </Card>
+</CardGroup>
